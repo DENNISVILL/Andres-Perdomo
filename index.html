@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ─────────────────────────────────────────────────────────────────
+       index.html — Todo el contenido de la página está aquí.
+       Usa Ctrl+F para buscar cualquier texto y editarlo directamente.
+    ───────────────────────────────────────────────────────────────── -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+    <title>Andrés Perdomo | Creador & Diseñador en Madera</title>
+    <link rel="icon" type="image/png" href="img/logos/LOGO.png">
+    <meta name="description" content="Andrés Perdomo - Creador y diseñador de mobiliario y piezas creativas para el hogar.">
+    <meta name="keywords" content="diseño en madera, muebles a medida, carpinteria creativa, andres perdomo, diseñador de muebles">
+    <meta name="author" content="Andrés Perdomo">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ─── PWA / MOBILE ──────────────────────────────────────────────── -->
+    <meta name="theme-color" content="#F4D09C">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Madera & Arte">
+    <link rel="apple-touch-icon" href="img/logos/LOGO.png">
+    <link rel="manifest" href="manifest.json">
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- ANTI-FLICKER: Salto directo desde tarjeta animada -->
+    <script>
+        if (window.location.hash === '#landing-screen') {
+            document.documentElement.classList.add('direct-landing');
+        }
+    </script>
+    <style>
+        html.direct-landing #card-screen { display: none !important; }
+        html.direct-landing #landing-screen { opacity: 1 !important; pointer-events: all !important; transform: translateY(0) !important; }
+        html.direct-landing body { overflow: auto !important; }
+    </style>
+<link rel="preload" as="image" href="img/bg/fondo.jpg" fetchpriority="high">
+</head>
+<body>
+
+    <div class="background-glow">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <!-- ─── PANTALLA 1: LA TARJETA DIGITAL ─────────────────────────────── -->
+                <section id="card-screen">
+        <div class="perspective-container">
+            <div class="business-card" id="my-card">
+                
+                <div class="card-face card-front">
+                    <div class="fut-card-body">
+                        <div class="shimmer-layer"></div>
+                        <div class="card-corner tl"></div>
+                        <div class="card-corner tr"></div>
+                        <div class="card-corner bl"></div>
+                        <div class="card-corner br"></div>
+
+                        <div class="fut-card-inner">
+                            <div class="card-logo-container">
+                                <img src="img/logos/personal.jpeg" alt="Andrés Perdomo" class="card-logo" data-cms-img="logo" style="object-position: top;">
+                            </div>
+
+                            <div class="fut-bottom-zone">
+                                <div class="fut-name-banner">
+                                    <h2 data-cms-text="card_name">ANDRÉS PERDOMO</h2>
+                                </div>
+
+                                <div class="fut-stats-group">
+                                    <p class="card-slogan" data-cms-text="card_slogan">Creador & Diseñador</p>
+                                    <div class="fut-divider"></div>
+                                    <div class="card-socials">
+                                        <a href="https://wa.me/593969177876?text=Hola%20Andrés!" target="_blank" class="social-btn" aria-label="whatsapp"><i class="fab fa-whatsapp"></i></a>
+                                        <a href="https://www.instagram.com/muebles.perdomo.robles/" target="_blank" class="social-btn" aria-label="instagram"><i class="fab fa-instagram"></i></a>
+                                        <a href="https://www.tiktok.com/@muebles.perdomo.robles" target="_blank" class="social-btn" aria-label="tiktok"><i class="fab fa-tiktok"></i></a>
+                                    </div>
+                                    <button class="btn-flip" id="btn-flip-info">
+                                        <span>Más Información</span>
+                                        <i class="fas fa-rotate-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom-rating-circle">AP</div>
+                </div>
+                
+                <div class="card-face card-back">
+                    <div class="fut-card-body">
+                        <div class="card-corner tl"></div>
+                        <div class="card-corner tr"></div>
+                        <div class="card-corner bl"></div>
+                        <div class="card-corner br"></div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PANTALLA 2: EL SITIO WEB COMPLETO ──────────────────────────── -->
+    <main id="landing-screen">
+
+        <div class="sl-particles" id="sl-particles"></div>
+
+        <button id="btn-floating-card" class="btn-floating-card" aria-label="Volver a la tarjeta" title="Ver Tarjeta Digital">
+            <i class="far fa-address-card"></i>
+            <span>Contacto</span>
+        </button>
+
+        <!-- ─── MENÚ DE NAVEGACIÓN ─────────────────────────────────────── -->
+        <nav class="sl-navbar" id="sl-navbar">
+            <div class="sl-nav-logo">
+                <!-- Foto de perfil o logo personal -->
+                <img src="img/logos/personal.jpeg" alt="Andrés Perdomo" class="sl-logo-img" data-cms-img="logo" style="border-radius: 50%;">
+                <span style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;">ANDRÉS PERDOMO</span>
+            </div>
+            <ul class="sl-nav-links" id="nav-links">
+                <li><a href="#mis-obras">Mis Creaciones</a></li>
+                <li><a href="https://wa.me/593969177876?text=Hola%20Andrés!%20Deseo%20cotizar%20una%20idea%20contigo." target="_blank" class="sl-nav-cta">
+                    <i class="fas fa-lightbulb"></i> Cotizar Idea
+                </a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+
+        <!-- ─── HERO ───────────────────────────────────────────────────── -->
+        <header class="sl-hero" id="hero">
+            <div class="sl-hero-bg-overlay"></div>
+            <div class="sl-container sl-hero-container">
+                <div class="sl-hero-content">
+
+                    <div class="sl-system-notification">
+                        <div class="sl-sys-icon"><i class="fas fa-palette"></i></div>
+                        <div class="sl-sys-text">
+                            <span class="sl-sys-title">DISEÑO DE AUTOR</span>
+                            <span class="sl-sys-desc">Piezas únicas pensadas y creadas por mí</span>
+                        </div>
+                    </div>
+
+                    <h1 class="sl-hero-title" data-cms-text="hero_title">
+                        Donde tus ideas <span class="sl-glow-text">toman forma.</span>
+                    </h1>
+
+                    <p class="sl-hero-desc" data-cms-text="hero_desc">
+                        No soy solo un carpintero; soy un creador. Diseño y fabrico desde mobiliario tradicional hasta piezas creativas y únicas para tu hogar, rompiendo los esquemas de lo convencional.
+                    </p>
+
+                    <div class="sl-hero-actions">
+                        <a href="#mis-obras" class="sl-btn-primary clip-btn">
+                            <span>Ver mi Portafolio</span>
+                        </a>
+                        <a href="https://wa.me/593969177876?text=Hola%20Andrés!%20Tengo%20una%20idea%20en%20mente..." target="_blank" class="sl-btn-secondary clip-btn">
+                            <span>Cuéntame tu idea</span>
+                        </a>
+                    </div>
+
+                    <div class="sl-hero-stats glass-panel">
+                        <div class="sl-stat"><span class="sl-stat-num">100%</span><span class="sl-stat-label">Creatividad</span></div>
+                        <div class="sl-stat-sep"></div>
+                        <div class="sl-stat"><span class="sl-stat-num">Diseño</span><span class="sl-stat-label">Personalizado</span></div>
+                    </div>
+                </div>
+
+                <div class="sl-hero-visual">
+                    <div class="sl-team-visual">
+                        <div class="sl-team-glow"></div>
+                        <img src="img/hero/silla.png" alt="Andrés Perdomo - Diseñador" class="sl-team-img" style="border-radius: 8px;" data-cms-img="hero_image">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ─── SECCIÓN 01: PORTAFOLIO & FILOSOFÍA ──────────── -->
+        <section id="servicios" class="sl-section">
+            <div class="sl-container">
+
+                <!-- Un solo encabezado para ambas -->
+                <div class="sl-section-header">
+                    <div class="sl-system-tag">MI PORTAFOLIO</div>
+                    <h2>Lo que <span class="sl-glow-text">Creo & Cómo lo Hago</span></h2>
+                    <p>Diseño desde mobiliario robusto hasta los detalles más ingeniosos — con alma artesanal y visión propia.</p>
+                </div>
+
+                <!-- FUSIÓN: 2 columnas lado a lado -->
+                <div class="fusion-grid">
+
+                    <!-- COLUMNA IZQUIERDA: Lo que creo -->
+                    <div class="fusion-col">
+                        <div class="fusion-col-label"><i class="fas fa-hammer"></i> Lo que creo</div>
+                        <div class="fusion-items">
+                            <div class="fusion-item glass-panel">
+                                <div class="fusion-item-icon"><i class="fas fa-couch"></i></div>
+                                <div>
+                                    <h4>Mobiliario Principal</h4>
+                                    <p>Mesas, sillas, camas y muebles de diseño únicos hechos a medida.</p>
+                                </div>
+                            </div>
+                            <div class="fusion-item glass-panel">
+                                <div class="fusion-item-icon"><i class="fas fa-lightbulb"></i></div>
+                                <div>
+                                    <h4>Decoración y Organización</h4>
+                                    <p>Lámparas, zapateras y repisas con un toque creativo que marca la diferencia.</p>
+                                </div>
+                            </div>
+                            <div class="fusion-item glass-panel">
+                                <div class="fusion-item-icon"><i class="fas fa-utensils"></i></div>
+                                <div>
+                                    <h4>Accesorios y Cocina</h4>
+                                    <p>Anaqueles, porta cuchillos, coladores y piezas funcionales en madera.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SEPARADOR VERTICAL -->
+                    <div class="fusion-divider"></div>
+
+                    <!-- COLUMNA DERECHA: Cómo lo hago -->
+                    <div class="fusion-col">
+                        <div class="fusion-col-label"><i class="fas fa-star"></i> Cómo lo hago</div>
+                        <div class="fusion-items">
+                            <div class="fusion-item glass-panel">
+                                <div class="fusion-item-icon" style="color: var(--sl-purple);"><i class="fas fa-pencil-ruler"></i></div>
+                                <div>
+                                    <h4>Diseño Propio</h4>
+                                    <p>Cada pieza nace de una idea original — no sigo catálogos ni repito modelos.</p>
+                                </div>
+                            </div>
+                            <div class="fusion-item glass-panel">
+                                <div class="fusion-item-icon" style="color: var(--sl-purple);"><i class="fas fa-hands"></i></div>
+                                <div>
+                                    <h4>Trabajo Artesanal</h4>
+                                    <p>Cuido cada detalle, desde la veta de la madera hasta el pulido final.</p>
+                                </div>
+                            </div>
+                            <div class="fusion-item glass-panel">
+                                <div class="fusion-item-icon" style="color: var(--sl-purple);"><i class="fas fa-puzzle-piece"></i></div>
+                                <div>
+                                    <h4>Soluciones Ingeniosas</h4>
+                                    <p>Si tienes un espacio difícil o una idea compleja, yo encuentro la solución perfecta.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- /fusion-grid -->
+
+                <!-- Galería de Obras -->
+                <div id="mis-obras" style="text-align: center; margin: 70px 0 35px; border-top: 1px solid var(--sl-border); padding-top: 60px;">
+                    <div class="sl-system-tag">MIS OBRAS</div>
+                    <h2 style="margin-top: 15px;">Trabajo <span class="sl-glow-text">Real</span></h2>
+                    <p style="color: var(--sl-text-dim); margin-top: 10px;">Cada pieza es única. Aquí algunas de mis creaciones más recientes.</p>
+                </div>
+                <div class="obra-grid">
+                    <!-- Ensamble Cola de Milano -->
+                    <div class="obra-card glass-panel">
+                        <div class="obra-foto"><img src="img/trabajo1.jpg" alt="Ensamble Cola de Milano"></div>
+                        <div class="obra-info"><h4>Ensamble Cola de Milano</h4><p>Unión de piezas de alta precisión. Técnica artesanal que da una resistencia y estética incomparable.</p></div>
+                    </div>
+                    <!-- Mueble -->
+                    <div class="obra-card glass-panel">
+                        <div class="obra-foto"><img src="img/trabajo2.jpg" alt="Mueble de Madera"></div>
+                        <div class="obra-info"><h4>Mueble de Madera</h4><p>Mueble funcional diseñado y fabricado a mano con materiales seleccionados.</p></div>
+                    </div>
+                    <!-- Repisa -->
+                    <div class="obra-card glass-panel">
+                        <div class="obra-foto"><img src="img/trabajo3.jpg" alt="Repisa Decorativa"></div>
+                        <div class="obra-info"><h4>Repisa Decorativa</h4><p>Repisa para cuadros o decoración, instalada con acabado limpio y prolijo.</p></div>
+                    </div>
+                    <!-- Silla modelo 1 y 2 en el mismo recuadro -->
+                    <div class="obra-card glass-panel">
+                        <div class="obra-foto obra-duo">
+                            <img src="img/trabajo4.jpg" alt="Silla Modelo - Vista 1" class="duo-img active" id="duo-img-1">
+                            <img src="img/trabajo5.jpg" alt="Silla Modelo - Vista 2" class="duo-img" id="duo-img-2">
+                            <div class="duo-controls">
+                                <button onclick="switchDuo(0)" class="duo-dot active" id="dot-1"></button>
+                                <button onclick="switchDuo(1)" class="duo-dot" id="dot-2"></button>
+                            </div>
+                        </div>
+                        <div class="obra-info"><h4>Silla Artesanal</h4><p>Mismo modelo, diferentes perspectivas. Tapizado en cuero con diseño propio.</p></div>
+                    </div>
+                    <!-- Silla 2 y Silla 1 (sillón con apoyo pies) -->
+                    <div class="obra-card glass-panel">
+                        <div class="obra-foto obra-duo">
+                            <img src="img/silla2.jpeg" alt="Sillón Rústico" class="duo-img active" id="duo-img-3">
+                            <img src="img/silla1.jpeg" alt="Sillón con Reposapiés" class="duo-img" id="duo-img-4">
+                            <div class="duo-controls">
+                                <button onclick="switchDuo2(0)" class="duo-dot active" id="dot-3"></button>
+                                <button onclick="switchDuo2(1)" class="duo-dot" id="dot-4"></button>
+                            </div>
+                        </div>
+                        <div class="obra-info"><h4>Sillón Rústico con Reposapiés</h4><p>Diseñé este sillón para que la comodidad y el estilo vayan de la mano. Estructura sólida, tapizado incluido y el reposapiés como toque final.</p></div>
+                    </div>
+                    <!-- Banco Macizo / Nuevo Modelo -->
+                    <div class="obra-card glass-panel">
+                        <div class="obra-foto"><img src="img/nuevo_modelo.jpeg" alt="Banco de Madera Maciza"></div>
+                        <div class="obra-info">
+                            <h4>Banco de Madera Maciza <span style="background:var(--sl-purple);color:#000;font-size:10px;padding:2px 8px;border-radius:2px;vertical-align:middle;margin-left:6px;">NUEVO</span></h4>
+                            <p>Este banco lo trabajé en madera maciza seleccionada, tallando cada curva a mano. Ideal para interiores, jardines o como pieza decorativa central.</p>
+                        </div>
+                    </div>
+                    <!-- Soportes para repisa -->
+                    <div class="obra-card glass-panel">
+                        <div class="obra-foto"><img src="img/trabajo6.jpg" alt="Soportes para Repisa"></div>
+                        <div class="obra-info"><h4>Soportes para Repisa</h4><p>Bases y patas diseñadas para sostener repisas de vidrio con elegancia.</p></div>
+                    </div>
+                </div>
+
+                <script>
+                function switchDuo(idx) {
+                    document.querySelectorAll('#duo-img-1,#duo-img-2').forEach((el,i) => el.classList.toggle('active', i===idx));
+                    document.querySelectorAll('#dot-1,#dot-2').forEach((el,i) => el.classList.toggle('active', i===idx));
+                }
+                function switchDuo2(idx) {
+                    document.querySelectorAll('#duo-img-3,#duo-img-4').forEach((el,i) => el.classList.toggle('active', i===idx));
+                    document.querySelectorAll('#dot-3,#dot-4').forEach((el,i) => el.classList.toggle('active', i===idx));
+                }
+                </script>
+
+            </div>
+        </section>
+
+        
+        
+
+        
+
+                <!-- ─── SECCIÓN PREDISEÑADA: PRECIOS (Oculta por defecto) ─── -->
+        <section id="sec-precios" class="sl-section" style="display: none;">
+            <div class="sl-container">
+                <div class="sl-section-header">
+                    <div class="sl-system-tag">NUESTROS PLANES</div>
+                    <h2>Paquetes y <span class="sl-glow-text">Precios</span></h2>
+                </div>
+                <div class="sl-combos-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                    <div class="sl-combo-card glass-panel clip-corner">
+                        <h3>Básico</h3>
+                        <div class="sl-combo-price"><span class="sl-price-main">$50</span></div>
+                        <ul class="sl-combo-perks">
+                            <li><i class="fas fa-check"></i> Servicio 1</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── SECCIÓN 05: PREGUNTAS FRECUENTES ────────────────────────── -->
+        <section id="sec-faq" class="sl-section">
+            <div class="sl-container">
+                <div class="sl-section-header">
+                    <div class="sl-system-tag">RESOLVEMOS TUS DUDAS</div>
+                    <h2>Preguntas <span class="sl-glow-text">Frecuentes</span></h2>
+                </div>
+                
+                <div class="sl-faq-grid" style="display: grid; gap: 15px; max-width: 800px; margin: 0 auto;">
+                    <div class="sl-faq-item glass-panel">
+                        <div class="sl-faq-header" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 15px;">
+                            <h4 style="margin: 0; font-size: 16px;">¿Cómo agendo un servicio?</h4>
+                            <i class="fas fa-chevron-down" style="color: var(--sl-gold);"></i>
+                        </div>
+                        <div class="faq-body" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                            <p style="padding: 0 15px 15px 15px; color: var(--sl-text-dim); margin: 0;">Puede contactarnos directamente por WhatsApp o llenar el formulario para recibir atención prioritaria.</p>
+                        </div>
+                    </div>
+                    <div class="sl-faq-item glass-panel">
+                        <div class="sl-faq-header" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 15px;">
+                            <h4 style="margin: 0; font-size: 16px;">¿Brindan asesoría personalizada?</h4>
+                            <i class="fas fa-chevron-down" style="color: var(--sl-gold);"></i>
+                        </div>
+                        <div class="faq-body" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                            <p style="padding: 0 15px 15px 15px; color: var(--sl-text-dim); margin: 0;">Por supuesto. Evaluamos cada caso de manera individual para ofrecer soluciones a medida.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- mapa eliminado por solicitud del usuario -->
+
+
+        <!-- ─── SECCIÓN 05: LLAMADA A LA ACCIÓN ────────────────────────── -->
+        <section class="sl-section" style="padding: 40px 0;">
+            <div class="sl-container">
+                <div class="sl-cta-box glass-panel" style="padding: 40px 30px;">
+                    <div class="sl-system-tag">HAZLO REALIDAD</div>
+                    <h2>¿Tienes una idea en <span class="sl-glow-text">Mente?</span></h2>
+                    <p>Envíame un boceto, una foto de inspiración o simplemente cuéntame qué necesitas. Juntos diseñaremos esa pieza única para ti.</p>
+                    <div class="sl-cta-actions">
+                        <a href="https://wa.me/593969177876?text=Hola%20Andrés!%20Me%20gustaría%20diseñar%20una%20pieza%20única..." target="_blank" class="sl-btn-primary clip-btn sl-btn-lg">
+                            <i class="fab fa-whatsapp"></i><span>Cuéntame tu idea</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── FOOTER ──────────────────────────────────────────────────── -->
+        <footer class="sl-footer" style="padding: 20px 0 0;">
+            <div class="sl-container">
+                <div class="sl-footer-grid" style="grid-template-columns: 2fr 1fr 1fr; gap: 30px; padding-bottom: 20px;">
+                    <div class="sl-footer-brand">
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--sl-purple); margin-bottom: 8px;">ANDRÉS PERDOMO</h3>
+                        <p style="line-height: 1.4; color: var(--sl-text-dim); max-width: 340px; font-size: 13px;">Diseño, creación y desarrollo de mobiliario y piezas creativas.</p>
+                        <div class="sl-footer-socials" style="margin-top: 15px;">
+                            <a href="https://wa.me/593969177876?text=Hola%20Andrés!" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.instagram.com/muebles.perdomo.robles/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@muebles.perdomo.robles" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    <div class="sl-footer-contact">
+                        <h4 style="margin-bottom: 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--sl-purple);">Mi Taller</h4>
+                        <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                            <li><i class="fas fa-phone-alt" style="color: var(--sl-purple); margin-right: 8px;"></i> 096 917 7876</li>
+                            <li><i class="fas fa-map-marker-alt" style="color: var(--sl-purple); margin-right: 10px;"></i> Loja, Ecuador — Previa Cita</li>
+                            <li><i class="fas fa-clock" style="color: var(--sl-purple); margin-right: 10px;"></i> Lun - Vie: 8:00 am - 17:00 pm</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--sl-purple);">Lo que hago</h4>
+                        <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; color: var(--sl-text-dim); font-size: 13px;">
+                            <li>Muebles a medida</li>
+                            <li>Sillas y sillones</li>
+                            <li>Repisas y anaqueles</li>
+                            <li>Accesorios para cocina</li>
+                            <li>Piezas decorativas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="sl-footer-bottom" style="border-top: 1px solid var(--sl-border); padding: 15px 0; text-align: center;">
+                    <p style="color: var(--sl-text-dim); font-size: 12px;">&copy; 2026 Andrés Perdomo. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="../nexus-cms.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('✅ SW registrado'))
+                    .catch(e => console.warn('SW error:', e));
+            });
+        }
+    </script>
+    <!-- NEXUS FORM CONFIG: Carpintero -->
+    <script>
+    window.NEXUS_FORM_CONFIG = {
+    "titulo": "Cotiza tu Proyecto de Madera",
+    "subtitulo": "Cuéntanos qué necesitas.",
+    "boton": "Solicitar Cotización",
+    "preguntas": [
+        {
+            "label": "Nombre completo",
+            "tipo": "text",
+            "emoji": "👤",
+            "required": true
+        },
+        {
+            "label": "Teléfono",
+            "tipo": "tel",
+            "emoji": "📞",
+            "required": true
+        },
+        {
+            "label": "Tipo de trabajo",
+            "tipo": "radio",
+            "emoji": "🪵",
+            "opciones": [
+                "Muebles",
+                "Puertas/Ventanas",
+                "Closets",
+                "Reparación",
+                "Otro"
+            ]
+        },
+        {
+            "label": "Material preferido",
+            "tipo": "radio",
+            "emoji": "🌲",
+            "opciones": [
+                "Madera natural",
+                "MDF/Melamínico",
+                "No sé"
+            ]
+        },
+        {
+            "label": "Medidas o descripción",
+            "tipo": "textarea",
+            "emoji": "📝",
+            "placeholder": "Dimensiones o descripción del proyecto..."
+        }
+    ],
+    "negocio": "Carpintero"
+};
+    window.NEXUS_FORM_CONFIG.whatsapp = "593000000000"; // Placeholder: NexusBuilder reemplazará esto
+    window.NEXUS_FORM_CONFIG.calendly = ""; // Placeholder: NexusBuilder reemplazará esto
+    window.NEXUS_FORM_CONFIG.webhook = ""; // Placeholder: Make.com webhook del cliente
+    </script>
+    <script src="../formulario.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
